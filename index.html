@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waguri Bot - Sewa Bot WhatsApp Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        /* Scroll animation styles */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Custom keyframes for the pulse animation */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+        .custom-pulse {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* Smooth fade-out for loading */
+        #loading {
+            transition: opacity 0.5s ease-in-out;
+        }
+        #loading.hidden {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading" class="fixed inset-0 bg-white z-50 flex items-center justify-center">
+        <div class="text-6xl font-bold text-purple-600 custom-pulse">
+            W
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <img src="https://files.catbox.moe/bun60x.jpg" alt="Waguri Logo" class="w-12 h-12 rounded-full object-cover">
+                    <span class="font-bold text-xl text-gray-800">Waguri Bot</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-800 hover:text-purple-600 transition">Beranda</a>
+                    <a href="#services" class="text-gray-800 hover:text-purple-600 transition">Layanan</a>
+                    <a href="#pricing" class="text-gray-800 hover:text-purple-600 transition">Harga</a>
+                    <a href="#contact" class="text-gray-800 hover:text-purple-600 transition">Kontak</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="#home" class="block py-2 px-4 text-gray-800 hover:bg-gray-100">Beranda</a>
+                <a href="#services" class="block py-2 px-4 text-gray-800 hover:bg-gray-100">Layanan</a>
+                <a href="#pricing" class="block py-2 px-4 text-gray-800 hover:bg-gray-100">Harga</a>
+                <a href="#contact" class="block py-2 px-4 text-gray-800 hover:bg-gray-100">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white py-24 scroll-reveal">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">Tingkatkan Bisnis Anda dengan Bot WhatsApp Premium</h1>
+                    <p class="text-xl mb-8 text-purple-100">Solusi otomatisasi WhatsApp untuk bisnis modern. Kelola pesanan, otomatiskan respon, dan tingkatkan penjualan dengan mudah!</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#pricing" class="bg-white text-purple-600 font-bold py-3 px-6 rounded-lg hover:bg-purple-50 transition duration-300 shadow-lg">Lihat Paket</a>
+                        <a href="https://chat.whatsapp.com/JoXdHsaq26s2UxCxtVTs0W?mode=ac_t" target="_blank" class="bg-purple-800 text-white font-bold py-3 px-6 rounded-lg hover:bg-purple-900 transition duration-300 shadow-lg">Demo Gratis</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="https://files.catbox.moe/bun60x.jpg" alt="Bot WhatsApp" class="w-64 h-64 md:w-80 md:h-80 rounded-2xl object-cover shadow-2xl border-4 border-white">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="services" class="py-20 bg-white scroll-reveal">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16">Fitur Unggulan Waguri Bot</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md transition duration-300 card-hover border border-gray-100">
+                    <div class="bg-purple-100 text-purple-600 w-14 h-14 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-robot text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Auto Responder</h3>
+                    <p class="text-gray-600">Bot merespon otomatis sesuai perintah yang ditentukan, 24/7 tanpa jeda.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl shadow-md transition duration-300 card-hover">
+                    <div class="text-green-500 text-4xl mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Manajemen Grup</h3>
+                    <p class="text-gray-600">Kelola grup WhatsApp dengan mudah, otomatis tambah/keluarkan anggota, dan fitur admin lainnya.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl shadow-md transition duration-300 card-hover">
+                    <div class="text-green-500 text-4xl mb-4">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Game & Stiker</h3>
+                    <p class="text-gray-600">Nikmati berbagai game seru dan buat stiker langsung dari WhatsApp dengan perintah mudah.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl shadow-md transition duration-300 card-hover">
+                    <div class="text-green-500 text-4xl mb-4">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Downloader</h3>
+                    <p class="text-gray-600">Download video, musik, dan konten dari berbagai platform langsung melalui WhatsApp.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl shadow-md transition duration-300 card-hover">
+                    <div class="text-green-500 text-4xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Anti Spam</h3>
+                    <p class="text-gray-600">Proteksi grup dari spammer dan pengguna yang tidak diinginkan secara otomatis.</p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl shadow-md transition duration-300 card-hover">
+                    <div class="text-green-500 text-4xl mb-4">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Fitur Premium</h3>
+                    <p class="text-gray-600">Akses fitur eksklusif hanya untuk pengguna premium dengan performa lebih cepat dan stabil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-gray-50 scroll-reveal">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">Paket Harga Sewa Bot</h2>
+            <p class="text-center text-gray-600 mb-16">Pilih paket yang sesuai dengan kebutuhan Anda</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Premium Rental -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-purple-100 transition duration-300 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="inline-block bg-purple-100 text-purple-600 px-4 py-1 rounded-full text-sm font-bold mb-3">POPULER</div>
+                        <h3 class="text-2xl font-bold text-gray-800">Premium</h3>
+                        <p class="text-gray-500">Fitur lengkap untuk bisnis serius</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                            <span class="font-medium">1 Minggu</span>
+                            <span class="font-bold text-purple-600">Rp 10.000</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                            <span class="font-medium">2 Minggu</span>
+                            <span class="font-bold text-purple-600">Rp 15.000</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                            <span class="font-medium">1 Bulan</span>
+                            <span class="font-bold text-purple-600">Rp 25.000</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="mt-6 block w-full bg-purple-600 text-white text-center font-bold py-2 px-4 rounded-lg hover:bg-purple-700 transition">Pilih Paket</a>
+                </div>
+                
+                <!-- Non-Premium Rental -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-blue-500 transition duration-300 card-hover">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">Sewa Non-Premium</h3>
+                        <p class="text-gray-600">Fitur dasar untuk kebutuhan sederhana</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                            <span>1 Minggu</span>
+                            <span class="font-bold">Rp 5.000</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                            <span>2 Minggu</span>
+                            <span class="font-bold">Rp 10.000</span>
+                        </div>
+                        <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                            <span>1 Bulan</span>
+                            <span class="font-bold">Rp 18.000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Premium Activation -->
+            <div class="bg-white p-8 rounded-xl shadow-lg max-w-2xl mx-auto border-t-4 border-purple-500 transition duration-300 card-hover">
+                <div class="mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 text-center">Aktivasi Premium</h3>
+                    <p class="text-gray-600 text-center">Tingkatkan bot Anda ke versi premium</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <span>7 Hari</span>
+                        <span class="font-bold">Rp 5.000</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <span>15 Hari</span>
+                        <span class="font-bold">Rp 8.000</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <span>30 Hari</span>
+                        <span class="font-bold">Rp 15.000</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-600 mb-6">*Harga sewaktu-waktu dapat berubah tanpa pemberitahuan sebelumnya</p>
+                <a href="#contact" class="bg-green-500 text-white font-bold py-3 px-8 rounded-full hover:bg-green-600 transition duration-300 inline-block pulse">Pesan Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white scroll-reveal">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-16">Apa Kata Pengguna?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="User" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">Rina Sari</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Botnya sangat membantu untuk mengelola grup jual beli saya. Fitur auto responnya sangat berguna!"</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="User" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">Budi Santoso</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Saya pakai untuk bot downloader, sangat cepat dan tidak ribet. Worth it banget harganya!"</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">Dewi Anggraeni</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Adminnya responsif banget, pas ada masalah langsung dibantu. Bot premiumnya juga lebih stabil."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50 scroll-reveal">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2 bg-purple-400 text-white p-12">
+                        <h2 class="text-3xl font-bold mb-6">Hubungi Kami</h2>
+                        <p class="mb-8">Untuk pemesanan atau pertanyaan lebih lanjut, silakan hubungi kami melalui salah satu cara berikut:</p>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <i class="fab fa-telegram text-2xl mr-4"></i>
+                                <div>
+                                    <h4 class="font-bold">Telegram</h4>
+                                    <a href="https://t.me/waguriikaoruko1" target="_blank" class="hover:underline">@waguriikaoruko1</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fab fa-whatsapp text-2xl mr-4"></i>
+                                <div>
+                                    <h4 class="font-bold">WhatsApp Group</h4>
+                                    <a href="https://chat.whatsapp.com/JoXdHsaq26s2UxCxtVTs0W?mode=ac_t" target="_blank" class="hover:underline">Join Grup WhatsApp</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 p-12">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Kontak Kami</h3>
+                        <p class="text-gray-600">Silakan hubungi kami melalui Telegram atau WhatsApp untuk memesan atau mendapatkan informasi lebih lanjut.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white scroll-reveal">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Pertanyaan Umum</h2>
+            <div class="space-y-4">
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="faq-btn flex justify-between items-center w-full text-left font-bold text-lg focus:outline-none">
+                        <span>Bagaimana cara sewa bot WhatsApp?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content mt-2 text-gray-600 hidden">
+                        <p>Anda bisa mengisi form pemesanan di atas atau langsung menghubungi kami via Telegram/WhatsApp. Setelah konfirmasi pembayaran, bot akan segera diaktifkan untuk Anda.</p>
+                    </div>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="faq-btn flex justify-between items-center w-full text-left font-bold text-lg focus:outline-none">
+                        <span>Apa perbedaan premium dan non-premium?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content mt-2 text-gray-600 hidden">
+                        <p>Versi premium memiliki fitur lebih lengkap, performa lebih stabil, dan prioritas support. Sedangkan non-premium memiliki fitur dasar dengan beberapa batasan.</p>
+                    </div>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="faq-btn flex justify-between items-center w-full text-left font-bold text-lg focus:outline-none">
+                        <span>Metode pembayaran apa saja yang diterima?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content mt-2 text-gray-600 hidden">
+                        <p>Kami menerima transfer bank (BCA, BRI, Mandiri), Dana, OVO, Gopay, dan ShopeePay. Detail pembayaran akan diberikan setelah pemesanan.</p>
+                    </div>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="faq-btn flex justify-between items-center w-full text-left font-bold text-lg focus:outline-none">
+                        <span>Apakah ada garansi?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content mt-2 text-gray-600 hidden">
+                        <p>Ya, kami memberikan garansi 1x penggantian jika bot mengalami masalah teknis yang bukan disebabkan oleh kesalahan pengguna.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="https://files.catbox.moe/bun60x.jpg" alt="Waguri Logo" class="w-10 h-10 rounded-full object-cover mr-3">
+                        <span class="font-bold text-lg">Waguri Bot</span>
+                    </div>
+                    <p class="text-gray-400">Layanan sewa bot WhatsApp premium dengan fitur lengkap dan harga terjangkau.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Layanan</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sewa Bot Premium</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sewa Bot Reguler</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Aktivasi Premium</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Tautan</h4>
+                    <ul class="space-y-2">
+                        <li><a href="https://whatsapp.com/channel/0029Vb73ZeuKgsO2aDgUmO13" target="_blank" class="text-gray-400 hover:text-white transition">Channel WhatsApp</a></li>
+                        <li><a href="https://t.me/waguriikaoruko1" target="_blank" class="text-gray-400 hover:text-white transition">Telegram Admin</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Media Sosial</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-500 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://t.me/waguriikaoruko1" target="_blank" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-300 transition">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029Vb73ZeuKgsO2aDgUmO13" target="_blank" class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-600 transition">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Waguri Bot. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-purple-400 text-white rounded-full shadow-lg hidden items-center justify-center hover:bg-purple-500 transition transform hover:scale-110">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Order Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4 animate__animated animate__zoomIn">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check text-green-500 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Pesanan Berhasil!</h3>
+                <p class="text-gray-600 mb-6">Terima kasih telah memesan. Kami akan segera menghubungi Anda untuk konfirmasi pembayaran.</p>
+                <button id="close-modal" class="bg-green-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-600 transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // FAQ Accordion
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+        
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('hidden');
+            } else {
+                backToTopBtn.classList.add('hidden');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Form Submission
+        const orderForm = document.getElementById('order-form');
+        const successModal = document.getElementById('success-modal');
+        const closeModal = document.getElementById('close-modal');
+        
+        if (orderForm) {
+            orderForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Here you would normally send the form data to a server
+                // For demo purposes, we'll just show the success modal
+                successModal.classList.remove('hidden');
+                
+                // Reset form
+                orderForm.reset();
+            });
+        }
+        
+        closeModal.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Smooth fade-out for loading animation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loading = document.getElementById('loading');
+                loading.classList.add('hidden');
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                }, 500); // Match the CSS transition duration
+            }, 3000); // Show loading for 3 seconds minimum
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Scroll reveal animation
+            const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            scrollRevealElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
